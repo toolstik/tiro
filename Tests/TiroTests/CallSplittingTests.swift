@@ -36,9 +36,10 @@ struct CallSplittingTests {
 		let store = UserDefaults(suiteName: suite)!
 		defer { store.removePersistentDomain(forName: suite) }
 		let preferences = Preferences(store: store)
-		#expect(preferences.splitCalls)
+		#expect(!preferences.splitCalls)
+		#expect(preferences.callEndDelay == 20)
 		#expect(preferences.callSplitDelay == 5)
-		if !splitting { preferences.splitCalls = false }
+		if splitting { preferences.splitCalls = true }
 		if let delay { preferences.callSplitDelay = delay }
 		let persisted = Preferences(store: store)
 		#expect(persisted.splitCalls == splitting)

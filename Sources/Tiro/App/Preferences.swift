@@ -67,7 +67,7 @@ final class Preferences: ObservableObject {
 			?? home.appendingPathComponent("Tiro", isDirectory: true)
 		watchedApps = store.data(forKey: "watchedApps").flatMap { try? JSONDecoder().decode([WatchedApp].self, from: $0) }
 			?? WatchedApp.defaults
-		splitCalls = store.object(forKey: "splitCalls") as? Bool ?? true
+		splitCalls = store.bool(forKey: "splitCalls")
 		let savedDelay = store.integer(forKey: "callSplitDelay")
 		callSplitDelay = Self.callSplitDelayRange.contains(savedDelay) ? savedDelay : Self.defaultCallSplitDelay
 		transcriptionEnabled = store.bool(forKey: "transcriptionEnabled")
